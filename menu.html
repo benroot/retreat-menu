@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Med Retreat 2026 – Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Pacifico&family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sun: #FFD600;
+    --coral: #FF6B6B;
+    --teal: #00BCD4;
+    --lime: #A8E063;
+    --navy: #1A237E;
+    --sand: #FFF8E1;
+    --pink: #FF4081;
+    --mint: #B2DFDB;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: linear-gradient(135deg, #87CEEB 0%, #00BCD4 40%, #1A237E 100%);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Floating emojis */
+  .floaters {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .floater {
+    position: absolute;
+    font-size: 2.5rem;
+    animation: float linear infinite;
+    opacity: 0.18;
+  }
+  @keyframes float {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.18; }
+    90% { opacity: 0.18; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Main container */
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--coral), var(--pink));
+    border-radius: 30px;
+    padding: 36px 30px 28px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    margin-bottom: 28px;
+    border: 6px solid var(--sun);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+  }
+  .header h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.8rem;
+    color: white;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.2);
+    line-height: 1.2;
+  }
+  .header .subtitle {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    color: var(--sun);
+    margin-top: 8px;
+    letter-spacing: 1px;
+  }
+  .header-icons {
+    font-size: 2.2rem;
+    margin-top: 12px;
+    letter-spacing: 8px;
+  }
+
+  /* MEAL CARDS */
+  .meal-card {
+    border-radius: 22px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+    border: 4px solid rgba(255,255,255,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+  .meal-card::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 100px; height: 100px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+  }
+
+  .card-fri  { background: linear-gradient(135deg, #37474F, #546E7A); }
+  .card-sat-b { background: linear-gradient(135deg, #F57F17, #FFB300); }
+  .card-sat-l { background: linear-gradient(135deg, #2E7D32, #66BB6A); }
+  .card-sat-d { background: linear-gradient(135deg, #6A1B9A, #AB47BC); }
+  .card-sun-b { background: linear-gradient(135deg, #B71C1C, #EF5350); }
+
+  .meal-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.75);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+  }
+  .meal-title {
+    font-family: 'Lobster', cursive;
+    font-size: 2rem;
+    color: white;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .meal-items {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .meal-items li {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 50px;
+    padding: 5px 14px;
+    font-size: 0.95rem;
+    color: white;
+    font-weight: 700;
+    backdrop-filter: blur(4px);
+  }
+  .meal-items li.badge-gf {
+    background: rgba(168,224,99,0.35);
+    border-color: #A8E063;
+  }
+  .meal-items li.badge-veg {
+    background: rgba(0,188,212,0.3);
+    border-color: #00BCD4;
+  }
+  .meal-items li.badge-halal {
+    background: rgba(255,214,0,0.3);
+    border-color: var(--sun);
+  }
+
+  /* BEVERAGES */
+  .bev-section {
+    background: linear-gradient(135deg, #0D47A1, #1565C0);
+    border-radius: 22px;
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    border: 4px solid rgba(255,255,255,0.3);
+  }
+  .bev-section .meal-title { font-size: 1.8rem; }
+  .bev-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  .bev-group h3 {
+    font-family: 'Fredoka One', cursive;
+    color: var(--sun);
+    font-size: 1rem;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .bev-group ul { list-style: none; }
+  .bev-group ul li {
+    color: rgba(255,255,255,0.9);
+    font-size: 0.92rem;
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* COCKTAIL CARDS */
+  .cocktail-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .cocktail {
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+  }
+  .cocktail .c-icon { font-size: 1.8rem; margin-bottom: 6px; }
+  .cocktail .c-name {
+    font-family: 'Fredoka One', cursive;
+    color: var(--sun);
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+  .cocktail .c-recipe {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    color: white;
+    font-weight: 700;
+    backdrop-filter: blur(4px);
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-gf { background: #A8E063; }
+  .dot-veg { background: #00BCD4; }
+  .dot-halal { background: var(--sun); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 2rem; }
+    .cocktail-row { grid-template-columns: 1fr 1fr; }
+    .bev-cols { grid-template-columns: 1fr; }
+    .meal-title { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating background emojis -->
+<div class="floaters" id="floaters"></div>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-icons">🌴 🩺 🛁 🦆 🌴</div>
+    <h1>Family Med Retreat 2026</h1>
+    <div class="subtitle">🍽️ &nbsp; Weekend Menu &nbsp; 🍽️</div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item"><div class="dot dot-gf"></div> Gluten Free</div>
+    <div class="legend-item"><div class="dot dot-veg"></div> Vegetarian</div>
+    <div class="legend-item"><div class="dot dot-halal"></div> Halal</div>
+  </div>
+
+  <!-- FRIDAY NIGHT -->
+  <div class="meal-card card-fri">
+    <div class="meal-label">Friday Night</div>
+    <div class="meal-title">🌙 Welcome Snack Spread</div>
+    <ul class="meal-items">
+      <li>Tortilla Chips</li>
+      <li class="badge-gf">Salsa 🌶️</li>
+      <li class="badge-gf">Guacamole 🥑</li>
+      <li>Spinach Artichoke Dip</li>
+      <li>Popcorn 🍿</li>
+      <li>Potato Chips</li>
+    </ul>
+  </div>
+
+  <!-- SAT BREAKFAST -->
+  <div class="meal-card card-sat-b">
+    <div class="meal-label">Saturday Breakfast</div>
+    <div class="meal-title">☀️ Rise & Grind</div>
+    <ul class="meal-items">
+      <li class="badge-gf badge-veg">Baked Egg Casserole 🥚</li>
+      <li class="badge-gf badge-veg">Yogurt Parfait Bar 🍓</li>
+      <li>Granola</li>
+      <li>Fresh Berries</li>
+      <li>Honey</li>
+      <li>Pastries 🥐</li>
+      <li>Bagels + Cream Cheese</li>
+      <li>Coffee ☕</li>
+      <li>OJ 🍊</li>
+    </ul>
+  </div>
+
+  <!-- SAT LUNCH -->
+  <div class="meal-card card-sat-l">
+    <div class="meal-label">Saturday Lunch</div>
+    <div class="meal-title">🌮 The Taco Bar</div>
+    <ul class="meal-items">
+      <li class="badge-halal">Halal Ground Beef 🥩</li>
+      <li class="badge-halal">Seasoned Shrimp 🍤</li>
+      <li class="badge-gf badge-veg">Black Bean + Corn 🫘</li>
+      <li class="badge-gf">Corn Tortillas</li>
+      <li>Flour Tortillas</li>
+      <li class="badge-gf">Bowl Option</li>
+      <li>Shredded Cheese</li>
+      <li>Sour Cream</li>
+      <li>Guac 🥑</li>
+      <li>Salsa</li>
+      <li>Lettuce, Tomato, Onion</li>
+      <li>Jalapeños 🌶️</li>
+      <li>Lime + Hot Sauce</li>
+    </ul>
+  </div>
+
+  <!-- SAT DINNER -->
+  <div class="meal-card card-sat-d">
+    <div class="meal-label">Saturday Dinner</div>
+    <div class="meal-title">🍕 Pizza Night</div>
+    <ul class="meal-items">
+      <li>Pizza (Ordered Out)</li>
+      <li class="badge-gf">GF Crust Option ✓</li>
+      <li>Pre-Dinner Chips + Guac</li>
+      <li>Pre-made Cake 🎂</li>
+      <li>Brownies 🍫</li>
+      <li>Ice Cream Sandwiches 🍦</li>
+      <li>Popsicles 🧊</li>
+    </ul>
+  </div>
+
+  <!-- SUN BREAKFAST -->
+  <div class="meal-card card-sun-b">
+    <div class="meal-label">Sunday Breakfast</div>
+    <div class="meal-title">🍳 Huevos Rancheros Bake</div>
+    <ul class="meal-items">
+      <li class="badge-gf badge-veg">Spiced Tomato Base 🍅</li>
+      <li class="badge-gf badge-veg">Poached Eggs 🥚</li>
+      <li class="badge-gf">Crushed Tortilla Chips</li>
+      <li>Taco Bar Toppings</li>
+      <li>Crumbled Feta</li>
+      <li class="badge-gf badge-veg">Leftover Parfait Bar 🍓</li>
+      <li>Bagels + Cream Cheese</li>
+      <li>Coffee ☕</li>
+      <li>OJ 🍊</li>
+    </ul>
+  </div>
+
+  <!-- BEVERAGES -->
+  <div class="bev-section">
+    <div class="meal-label">All Weekend</div>
+    <div class="meal-title">🍹 Beverages</div>
+    <div class="bev-cols">
+      <div class="bev-group">
+        <h3>🧃 Non-Alcoholic</h3>
+        <ul>
+          <li>Coffee (K-Cups)</li>
+          <li>Orange Juice</li>
+          <li>Seltzer Water</li>
+          <li>Lemonade</li>
+          <li>Cranberry Juice</li>
+          <li>Club Soda / Tonic</li>
+        </ul>
+      </div>
+      <div class="bev-group">
+        <h3>🍺 Alcoholic</h3>
+        <ul>
+          <li>Beer (Modelo, Coors Light)</li>
+          <li>Hard Seltzers</li>
+          <li>Red &amp; White Wine</li>
+          <li>Vodka</li>
+          <li>Whiskey</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="meal-label" style="color:var(--sun); margin-bottom:8px;">🍸 COCKTAIL RECIPES</div>
+    <div class="cocktail-row">
+      <div class="cocktail">
+        <div class="c-icon">🍹</div>
+        <div class="c-name">Vodka Cranberry</div>
+        <div class="c-recipe">Vodka<br>Cranberry juice<br>Squeeze of lime<br>Over ice</div>
+      </div>
+      <div class="cocktail">
+        <div class="c-icon">🥃</div>
+        <div class="c-name">Whiskey Sour</div>
+        <div class="c-recipe">Whiskey<br>Lemonade<br>Squeeze of lime<br>Over ice</div>
+      </div>
+      <div class="cocktail">
+        <div class="c-icon">🍋</div>
+        <div class="c-name">John Collins</div>
+        <div class="c-recipe">Whiskey<br>Lemonade<br>Club soda<br>Squeeze of lime · over ice</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Family Medicine Residency · University of Michigan · Retreat 2026 🌴🩺</div>
+</div>
+
+<script>
+  const emojis = ['🌴','🦆','🩺','🌊','🌮','🍕','🍹','⭐','🫀','💊','🛁','🌞','🥑','🍤'];
+  const container = document.getElementById('floaters');
+  for (let i = 0; i < 22; i++) {
+    const el = document.createElement('div');
+    el.className = 'floater';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + '%';
+    el.style.animationDuration = (12 + Math.random() * 18) + 's';
+    el.style.animationDelay = (Math.random() * 20) + 's';
+    el.style.fontSize = (1.5 + Math.random() * 2) + 'rem';
+    container.appendChild(el);
+  }
+</script>
+</body>
+</html>
